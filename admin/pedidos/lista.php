@@ -1,15 +1,22 @@
 <?php
-$pageTitle    = 'Pedidos — Admin APEX TECH';
-$paginaActiva = 'pedidos';
-require_once __DIR__ . '/../includes/admin_header.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../config/db.php';
+requiereAdmin();
 $db = getDB();
 
-// Cambiar estado
+// Cambiar estado — redirect antes de HTML
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pedido_id'])) {
-    $db->prepare("UPDATE pedidos SET estado=? WHERE pedido_id=?")->execute([$_POST['estado'], (int)$_POST['pedido_id']]);
+    $allowed = ['pendiente', 'procesando', 'enviado', 'entregado', 'cancelado'];
+    if (in_array($_POST['estado'], $allowed)) {
+        $db->prepare("UPDATE pedidos SET estado=? WHERE pedido_id=?")->execute([$_POST['estado'], (int)$_POST['pedido_id']]);
+    }
     header('Location: lista.php');
     exit;
 }
+
+$pageTitle    = 'Pedidos — Admin APEX TECH';
+$paginaActiva = 'pedidos';
+require_once __DIR__ . '/../includes/admin_header.php';
 
 $filtroEstado = $_GET['estado'] ?? '';
 $where  = '1=1';
@@ -32,7 +39,8 @@ $stmt = $db->prepare("
 $stmt->execute($params);
 $pedidos = $stmt->fetchAll();
 
-$estados = ['pendiente', 'confirmado', 'enviado', 'entregado', 'cancelado'];
+$estados = ['pendiente', 'procesando', 'enviado', 'entregado', 'cancelado'];
+$badgesEstado = ['pendiente' => 'warning', 'procesando' => 'info', 'enviado' => 'primary', 'entregado' => 'success', 'cancelado' => 'danger'];
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -71,17 +79,17 @@ $estados = ['pendiente', 'confirmado', 'enviado', 'entregado', 'cancelado'];
                         <small class="text-muted"><?= htmlspecialchars($p['email']) ?></small>
                     </td>
                     <td class="text-center"><?= $p['num_items'] ?></td>
-                    <td class="fw-bold text-primary">$<?= number_format($p['total'], 2) ?></td>
+                    <td class="fw-bold text-primary">Bs. <?= number_format($p['total'], 2) ?></td>
                     <td>
-                        <form method="POST" class="d-inline">
+                        <span class="badge bg-<?= $badgesEstado[$p['estado']] ?? 'secondary' ?> mb-1 d-block" style="font-size:.78rem"><?= ucfirst($p['estado']) ?></span>
+                        <form method="POST" class="d-inline estado-form">
                             <input type="hidden" name="pedido_id" value="<?= $p['pedido_id'] ?>">
-                            <select name="estado" onchange="this.form.submit()"
-                                class="form-select form-select-sm border-0 px-2"
-                                style="font-size:.82rem;background:transparent;">
+                            <input type="hidden" name="estado" class="estado-val" value="">
+                            <select class="form-select form-select-sm select-estado" style="font-size:.8rem;width:130px"
+                                data-actual="<?= $p['estado'] ?>"
+                                data-pedido="<?= htmlspecialchars($p['numero_pedido']) ?>">
                                 <?php foreach ($estados as $e): ?>
-                                    <option value="<?= $e ?>" <?= $p['estado'] === $e ? 'selected' : '' ?>>
-                                        <?= ucfirst($e) ?>
-                                    </option>
+                                    <option value="<?= $e ?>" <?= $p['estado'] === $e ? 'selected' : '' ?>><?= ucfirst($e) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </form>
@@ -104,4 +112,33 @@ $estados = ['pendiente', 'confirmado', 'enviado', 'entregado', 'cancelado'];
     </table>
 </div>
 
+<?php
+$extraJs = "
+document.querySelectorAll('.select-estado').forEach(sel => {
+    sel.addEventListener('change', function() {
+        const nuevo = this.value;
+        const actual = this.dataset.actual;
+        const pedido = this.dataset.pedido;
+        const form = this.closest('form');
+        Swal.fire({
+            title: 'Cambiar estado',
+            html: 'Pedido <strong>' + pedido + '</strong><br>Nuevo estado: <strong>' + nuevo.charAt(0).toUpperCase() + nuevo.slice(1) + '</strong>',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#0d6efd',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, cambiar',
+            cancelButtonText: 'Cancelar'
+        }).then(r => {
+            if (r.isConfirmed) {
+                form.querySelector('.estado-val').value = nuevo;
+                form.submit();
+            } else {
+                this.value = actual;
+            }
+        });
+    });
+});
+";
+?>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

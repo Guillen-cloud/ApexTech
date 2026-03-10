@@ -1,10 +1,10 @@
 <?php
-$pageTitle    = 'Cupones — Admin APEX TECH';
-$paginaActiva = 'cupones';
-require_once __DIR__ . '/../includes/admin_header.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../config/db.php';
+requiereAdmin();
 $db = getDB();
 
-// Guardar nuevo cupón
+// Guardar nuevo cupón — redirect antes de HTML
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $db->prepare("
         INSERT INTO cupones (codigo, tipo, valor, fecha_inicio, fecha_fin, usos_maximos)
@@ -18,17 +18,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_POST['fecha_fin'],
         !empty($_POST['usos_maximos']) ? (int)$_POST['usos_maximos'] : null,
     ]);
-    header('Location: lista.php');
+    header('Location: lista.php?ok=1');
     exit;
 }
 
-// Activar/Desactivar
+// Activar/Desactivar — redirect antes de HTML
 if (isset($_GET['toggle'])) {
     $id = (int)$_GET['toggle'];
     $db->prepare("UPDATE cupones SET activo = NOT activo WHERE cupon_id=?")->execute([$id]);
     header('Location: lista.php');
     exit;
 }
+
+// Eliminar cupón
+if (isset($_GET['eliminar'])) {
+    $id = (int)$_GET['eliminar'];
+    $db->prepare("DELETE FROM cupones WHERE cupon_id=?")->execute([$id]);
+    header('Location: lista.php');
+    exit;
+}
+
+$pageTitle    = 'Cupones — Admin APEX TECH';
+$paginaActiva = 'cupones';
+require_once __DIR__ . '/../includes/admin_header.php';
 
 $cupones = $db->query("SELECT * FROM cupones ORDER BY cupon_id DESC")->fetchAll();
 $hoy = date('Y-m-d');
@@ -64,7 +76,7 @@ $hoy = date('Y-m-d');
                     <td><code class="fw-bold fs-6"><?= htmlspecialchars($c['codigo']) ?></code></td>
                     <td><span class="badge bg-info text-dark"><?= ucfirst($c['tipo']) ?></span></td>
                     <td class="fw-bold text-success">
-                        <?= $c['tipo'] === 'porcentaje' ? $c['valor'] . '%' : '$' . $c['valor'] ?> OFF
+                        <?= $c['tipo'] === 'porcentaje' ? $c['valor'] . '%' : 'Bs. ' . number_format($c['valor'], 2) ?> OFF
                     </td>
                     <td class="small text-muted">
                         <?= date('d/m/Y', strtotime($c['fecha_inicio'])) ?> →
@@ -74,10 +86,18 @@ $hoy = date('Y-m-d');
                         <?= $c['usos_actuales'] ?> / <?= $c['usos_maximos'] ?? '∞' ?>
                     </td>
                     <td><span class="badge bg-<?= $estadoLabel[0] ?> <?= $estadoLabel[0] === 'warning' ? 'text-dark' : '' ?>"><?= $estadoLabel[1] ?></span></td>
-                    <td>
+                    <td class="d-flex gap-1">
                         <a href="lista.php?toggle=<?= $c['cupon_id'] ?>"
-                            class="btn btn-sm <?= $c['activo'] ? 'btn-outline-danger' : 'btn-outline-success' ?> rounded-pill">
-                            <?= $c['activo'] ? '<i class="bi bi-pause"></i> Desactivar' : '<i class="bi bi-play"></i> Activar' ?>
+                            class="btn btn-sm <?= $c['activo'] ? 'btn-outline-warning' : 'btn-outline-success' ?> rounded-pill btn-sweet"
+                            data-msg="<?= $c['activo'] ? '¿Desactivar el cupón ' . htmlspecialchars($c['codigo']) . '?' : '¿Activar el cupón ' . htmlspecialchars($c['codigo']) . '?' ?>"
+                            data-icon="<?= $c['activo'] ? 'warning' : 'question' ?>">
+                            <?= $c['activo'] ? '<i class="bi bi-pause-fill"></i> Desactivar' : '<i class="bi bi-play-fill"></i> Activar' ?>
+                        </a>
+                        <a href="lista.php?eliminar=<?= $c['cupon_id'] ?>"
+                            class="btn btn-sm btn-outline-danger rounded-pill btn-sweet"
+                            data-msg="¿Eliminar el cupón <?= htmlspecialchars($c['codigo']) ?>? Esta acción no se puede deshacer."
+                            data-icon="error">
+                            <i class="bi bi-trash"></i>
                         </a>
                     </td>
                 </tr>
@@ -135,4 +155,30 @@ $hoy = date('Y-m-d');
     </div>
 </div>
 
+<?php
+// Toast de éxito al crear cupón
+$extraJs = '';
+if (isset($_GET['ok'])) {
+    $extraJs = "Swal.fire({toast:true,position:'top-end',icon:'success',title:'Cupón creado correctamente',showConfirmButton:false,timer:2500,timerProgressBar:true});";
+}
+$extraJs .= "
+document.querySelectorAll('.btn-sweet').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const url = this.href;
+        const icon = this.dataset.icon || 'warning';
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: this.dataset.msg,
+            icon: icon,
+            showCancelButton: true,
+            confirmButtonColor: icon === 'error' ? '#dc3545' : '#0d6efd',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, continuar',
+            cancelButtonText: 'Cancelar'
+        }).then(r => { if (r.isConfirmed) window.location.href = url; });
+    });
+});
+";
+?>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

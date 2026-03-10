@@ -61,16 +61,16 @@ include __DIR__ . '/../includes/header.php';
                     <p class="mb-0 fw-medium"><?= htmlspecialchars($d['nombre']) ?></p>
                     <small class="text-muted"><?= htmlspecialchars($d['color'] ?? '') ?> — Cant: <?= $d['cantidad'] ?></small>
                 </div>
-                <div class="fw-bold text-primary">$<?= number_format($d['subtotal'], 2) ?></div>
+                <div class="fw-bold text-primary">Bs. <?= number_format($d['subtotal'], 2) ?></div>
             </div>
         <?php endforeach; ?>
 
-        <div class="d-flex justify-content-between mt-2"><span class="text-muted">Subtotal</span><span>$<?= number_format($pedido['subtotal'], 2) ?></span></div>
+        <div class="d-flex justify-content-between mt-2"><span class="text-muted">Subtotal</span><span>Bs. <?= number_format($pedido['subtotal'], 2) ?></span></div>
         <?php if ($pedido['descuento'] > 0): ?>
-            <div class="d-flex justify-content-between text-success"><span>Descuento</span><span>−$<?= number_format($pedido['descuento'], 2) ?></span></div>
+            <div class="d-flex justify-content-between text-success"><span>Descuento</span><span>−Bs. <?= number_format($pedido['descuento'], 2) ?></span></div>
         <?php endif; ?>
         <div class="d-flex justify-content-between fw-bold fs-5 mt-2 pt-2 border-top">
-            <span>Total</span><span class="text-primary">$<?= number_format($pedido['total'], 2) ?></span>
+            <span>Total</span><span class="text-primary">Bs. <?= number_format($pedido['total'], 2) ?></span>
         </div>
     </div>
 

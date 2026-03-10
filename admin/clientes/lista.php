@@ -49,7 +49,7 @@ $clientes = $db->query("
                     <td class="text-muted small"><?= htmlspecialchars($c['email']) ?></td>
                     <td class="text-muted small"><?= htmlspecialchars($c['telefono'] ?? '-') ?></td>
                     <td class="text-center fw-bold"><?= $c['num_pedidos'] ?></td>
-                    <td class="fw-bold text-primary">$<?= number_format($c['total_compras'], 2) ?></td>
+                    <td class="fw-bold text-primary">Bs. <?= number_format($c['total_compras'], 2) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

@@ -137,9 +137,9 @@ $badgeEstado = ['pendiente' => 'warning', 'procesando' => 'info', 'enviado' => '
                 <tr>
                     <td class="fw-medium"><?= htmlspecialchars($it['producto']) ?></td>
                     <td class="small text-muted"><?= htmlspecialchars(implode(' / ', array_filter([$it['color'], $it['capacidad']]))) ?></td>
-                    <td>$<?= number_format($it['precio_unitario'], 2) ?></td>
+                    <td>Bs. <?= number_format($it['precio_unitario'], 2) ?></td>
                     <td><?= $it['cantidad'] ?></td>
-                    <td class="fw-bold">$<?= number_format($it['subtotal'], 2) ?></td>
+                    <td class="fw-bold">Bs. <?= number_format($it['subtotal'], 2) ?></td>
                 </tr>
             <?php endforeach ?>
         </tbody>
@@ -147,12 +147,12 @@ $badgeEstado = ['pendiente' => 'warning', 'procesando' => 'info', 'enviado' => '
             <?php if ($ped['descuento'] > 0): ?>
                 <tr>
                     <td colspan="4" class="text-end text-muted">Descuento:</td>
-                    <td class="fw-medium text-danger">-$<?= number_format($ped['descuento'], 2) ?></td>
+                    <td class="fw-medium text-danger">-Bs. <?= number_format($ped['descuento'], 2) ?></td>
                 </tr>
             <?php endif ?>
             <tr class="fw-bold fs-6">
                 <td colspan="4" class="text-end">TOTAL:</td>
-                <td class="text-success">$<?= number_format($ped['total'], 2) ?></td>
+                <td class="text-success">Bs. <?= number_format($ped['total'], 2) ?></td>
             </tr>
         </tfoot>
     </table>

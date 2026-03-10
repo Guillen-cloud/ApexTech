@@ -137,14 +137,14 @@ require_once __DIR__ . '/../includes/header.php';
                     <small class="text-muted"><?= htmlspecialchars(implode(' / ', array_filter([$it['color'], $it['capacidad']]))) ?></small>
                 </div>
                 <div class="text-end">
-                    <div class="fw-bold">$<?= number_format($it['subtotal'], 2) ?></div>
+                    <div class="fw-bold">Bs. <?= number_format($it['subtotal'], 2) ?></div>
                     <small class="text-muted">×<?= $it['cantidad'] ?></small>
                 </div>
             </div>
         <?php endforeach ?>
         <div class="px-4 py-3 d-flex justify-content-between fw-bold fs-5 border-top">
             <span>Total</span>
-            <span class="text-success">$<?= number_format($ped['total'], 2) ?></span>
+            <span class="text-success">Bs. <?= number_format($ped['total'], 2) ?></span>
         </div>
     </div>
 </div>

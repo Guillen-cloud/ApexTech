@@ -127,7 +127,7 @@ include __DIR__ . '/../includes/header.php';
                         <div class="flex-grow-1">
                             <h6 class="mb-0 fw-semibold"><?= htmlspecialchars($item['nombre']) ?></h6>
                             <small class="text-muted"><?= htmlspecialchars($item['label']) ?></small>
-                            <div class="text-primary fw-bold mt-1">$<?= number_format($item['precio'], 2) ?></div>
+                            <div class="text-primary fw-bold mt-1">Bs. <?= number_format($item['precio'], 2) ?></div>
                         </div>
                         <!-- Cantidad -->
                         <div class="d-flex align-items-center border rounded-pill overflow-hidden">
@@ -140,7 +140,7 @@ include __DIR__ . '/../includes/header.php';
                         <!-- Subtotal -->
                         <div class="text-end" style="min-width:90px;">
                             <div class="fw-bold" id="sub-<?= $item['variante_id'] ?>">
-                                $<?= number_format($item['subtotal'], 2) ?>
+                                Bs. <?= number_format($item['subtotal'], 2) ?>
                             </div>
                             <button class="btn btn-link text-danger p-0 mt-1 small"
                                 onclick="eliminarItem(<?= $item['variante_id'] ?>)">
@@ -157,7 +157,7 @@ include __DIR__ . '/../includes/header.php';
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-success fs-6 px-3 py-2">
                                 <?= htmlspecialchars($cuponValido['codigo']) ?>
-                                — <?= $cuponValido['tipo'] === 'porcentaje' ? $cuponValido['valor'] . '%' : '$' . $cuponValido['valor'] ?> OFF
+                                — <?= $cuponValido['tipo'] === 'porcentaje' ? $cuponValido['valor'] . '%' : 'Bs. ' . number_format($cuponValido['valor'], 2) ?> OFF
                             </span>
                             <form method="POST">
                                 <button class="btn btn-sm btn-outline-danger rounded-pill" name="quitar_cupon">
@@ -180,18 +180,18 @@ include __DIR__ . '/../includes/header.php';
                     <h6 class="fw-bold mb-3"><i class="bi bi-receipt text-primary me-1"></i> Resumen</h6>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="text-muted">Subtotal</span>
-                        <span>$<?= number_format($subtotal, 2) ?></span>
+                        <span>Bs. <?= number_format($subtotal, 2) ?></span>
                     </div>
                     <?php if ($descuento > 0): ?>
                         <div class="d-flex justify-content-between mb-2 text-success">
                             <span><i class="bi bi-tag-fill me-1"></i>Descuento</span>
-                            <span>−$<?= number_format($descuento, 2) ?></span>
+                            <span>−Bs. <?= number_format($descuento, 2) ?></span>
                         </div>
                     <?php endif; ?>
                     <hr>
                     <div class="d-flex justify-content-between mb-4">
                         <span class="fw-bold fs-5">Total</span>
-                        <span class="fw-bold fs-5 text-primary">$<?= number_format($total, 2) ?></span>
+                        <span class="fw-bold fs-5 text-primary">Bs. <?= number_format($total, 2) ?></span>
                     </div>
                     <a href="/ApexTech/cliente/checkout.php"
                         class="btn btn-primary w-100 py-2 rounded-pill fw-medium">

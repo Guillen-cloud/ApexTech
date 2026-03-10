@@ -69,7 +69,7 @@ $variantes = $variantes->fetchAll();
 </div>
 
 <p class="text-muted mb-3">
-    Precio base: <strong>$<?= number_format($producto['precio_base'], 2) ?></strong>
+    Precio base: <strong>Bs. <?= number_format($producto['precio_base'], 2) ?></strong>
     — El precio final = precio base + precio adicional de variante
 </p>
 
@@ -92,8 +92,8 @@ $variantes = $variantes->fetchAll();
                     <td><code><?= htmlspecialchars($v['sku']) ?></code></td>
                     <td><?= htmlspecialchars($v['color'] ?: '—') ?></td>
                     <td><?= htmlspecialchars($v['capacidad'] ?: '—') ?></td>
-                    <td class="text-success">+$<?= number_format($v['precio_adicional'], 2) ?></td>
-                    <td class="fw-bold">$<?= number_format($producto['precio_base'] + $v['precio_adicional'], 2) ?></td>
+                    <td class="text-success">+Bs. <?= number_format($v['precio_adicional'], 2) ?></td>
+                    <td class="fw-bold">Bs. <?= number_format($producto['precio_base'] + $v['precio_adicional'], 2) ?></td>
                     <td>
                         <form method="POST" class="d-flex gap-1" style="width:120px">
                             <input type="hidden" name="variante_id" value="<?= $v['variante_id'] ?>">

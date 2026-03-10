@@ -213,25 +213,26 @@ include __DIR__ . '/../includes/header.php';
                                 <br><small><?= htmlspecialchars($item['color'] ?? '') ?></small>
                                 × <?= $item['cantidad'] ?>
                             </span>
-                            <span>$<?= number_format($item['precio'] * $item['cantidad'], 2) ?></span>
+                            <span>Bs. <?= number_format($item['precio'] * $item['cantidad'], 2) ?></span>
                         </div>
                     <?php endforeach; ?>
 
                     <hr>
                     <div class="d-flex justify-content-between mb-1">
                         <span class="text-muted">Subtotal</span>
-                        <span>$<?= number_format($subtotal, 2) ?></span>
+                        <span>Bs. <?= number_format($subtotal, 2) ?></span>
                     </div>
                     <?php if ($descuento > 0): ?>
                         <div class="d-flex justify-content-between mb-1 text-success">
                             <span>Descuento <small>(<?= htmlspecialchars($cuponValido['codigo']) ?>)</small></span>
-                            <span>−$<?= number_format($descuento, 2) ?></span>
+                            <span>−Bs. <?= number_format($descuento, 2) ?></span>
                         </div>
+                        </p>
                     <?php endif; ?>
                     <hr>
                     <div class="d-flex justify-content-between mb-4">
                         <span class="fw-bold fs-5">Total</span>
-                        <span class="fw-bold fs-5 text-primary">$<?= number_format($total, 2) ?></span>
+                        <span class="fw-bold fs-5 text-primary">Bs. <?= number_format($total, 2) ?></span>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-medium">

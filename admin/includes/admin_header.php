@@ -20,8 +20,8 @@ $paginaActiva = $paginaActiva ?? '';
         }
 
         .sidebar {
-            width: 240px;
-            min-height: 100vh;
+            width: 220px;
+            height: 100vh;
             background: #1a1a2e;
             position: fixed;
             top: 0;
@@ -29,21 +29,23 @@ $paginaActiva = $paginaActiva ?? '';
             z-index: 1000;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
 
         .sidebar .brand {
-            padding: 20px;
+            padding: 14px 20px;
             border-bottom: 1px solid rgba(255, 255, 255, .1);
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 800;
+            flex-shrink: 0;
         }
 
         .sidebar .nav-link {
             color: rgba(255, 255, 255, .65);
-            padding: 10px 20px;
+            padding: 7px 14px;
             border-radius: 8px;
-            margin: 2px 10px;
-            font-size: .9rem;
+            margin: 1px 8px;
+            font-size: .85rem;
             transition: .2s;
         }
 
@@ -59,14 +61,32 @@ $paginaActiva = $paginaActiva ?? '';
 
         .sidebar .nav-section {
             color: rgba(255, 255, 255, .3);
-            font-size: .7rem;
+            font-size: .68rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            padding: 15px 20px 4px;
+            padding: 10px 20px 3px;
+        }
+
+        /* Scrollbar sidebar */
+        .sidebar nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar nav::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar nav::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .15);
+            border-radius: 4px;
+        }
+
+        .sidebar nav::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, .30);
         }
 
         .main-content {
-            margin-left: 240px;
+            margin-left: 220px;
             min-height: 100vh;
         }
 
@@ -144,7 +164,7 @@ $paginaActiva = $paginaActiva ?? '';
             <div style="font-size:.65rem;color:rgba(255,255,255,.4);font-weight:400;">Panel Administrador</div>
         </div>
 
-        <nav class="flex-grow-1 py-2">
+        <nav class="flex-grow-1 py-2" style="overflow-y:auto;overflow-x:hidden;">
             <div class="nav-section">Principal</div>
             <a href="/ApexTech/admin/index.php"
                 class="nav-link <?= $paginaActiva === 'dashboard' ? 'active' : '' ?>">
@@ -205,7 +225,7 @@ $paginaActiva = $paginaActiva ?? '';
         </nav>
 
         <!-- Pie del sidebar -->
-        <div class="p-3 border-top" style="border-color:rgba(255,255,255,.1) !important;">
+        <div class="p-2 border-top" style="border-color:rgba(255,255,255,.1) !important;flex-shrink:0;">
             <div class="d-flex align-items-center gap-2">
                 <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center"
                     style="width:34px;height:34px;">

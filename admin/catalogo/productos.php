@@ -105,7 +105,7 @@ $marcas     = $db->query("SELECT * FROM marcas WHERE activo=1 ORDER BY nombre")-
                         <td class="fw-medium"><?= htmlspecialchars($p['nombre']) ?></td>
                         <td><span class="badge bg-primary bg-opacity-10 text-primary"><?= htmlspecialchars($p['categoria']) ?></span></td>
                         <td class="text-muted"><?= htmlspecialchars($p['marca']) ?></td>
-                        <td class="fw-bold text-primary">$<?= number_format($p['precio_base'], 2) ?></td>
+                        <td class="fw-bold text-primary">Bs. <?= number_format($p['precio_base'], 2) ?></td>
                         <td class="text-center"><?= $p['num_variantes'] ?></td>
                         <td>
                             <span class="badge <?= $p['stock_total'] == 0 ? 'bg-danger' : ($p['stock_total'] <= 10 ? 'bg-warning text-dark' : 'bg-success') ?>">
@@ -157,9 +157,9 @@ $marcas     = $db->query("SELECT * FROM marcas WHERE activo=1 ORDER BY nombre")-
                             <input type="text" name="nombre" class="form-control" required>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label fw-medium">Precio Base (USD) *</label>
+                            <label class="form-label fw-medium">Precio Base (Bs.) *</label>
                             <div class="input-group">
-                                <span class="input-group-text">$</span>
+                                <span class="input-group-text">Bs.</span>
                                 <input type="number" name="precio_base" class="form-control"
                                     step="0.01" min="0" required>
                             </div>

@@ -90,7 +90,7 @@ $badges = ['emitida' => 'primary', 'pagada' => 'success', 'anulada' => 'danger']
                         </a>
                     </td>
                     <td><?= htmlspecialchars($f['cliente']) ?></td>
-                    <td class="fw-bold text-success">$<?= number_format($f['monto_total'], 2) ?></td>
+                    <td class="fw-bold text-success">Bs. <?= number_format($f['monto_total'], 2) ?></td>
                     <td class="small text-muted"><?= date('d/m/Y', strtotime($f['fecha_emision'])) ?></td>
                     <td><span class="badge bg-<?= $badges[$f['estado']] ?>"><?= ucfirst($f['estado']) ?></span></td>
                     <td>

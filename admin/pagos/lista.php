@@ -71,7 +71,7 @@ $badges  = ['pendiente' => 'warning', 'verificado' => 'success', 'rechazado' => 
                     </td>
                     <td><?= htmlspecialchars($p['cliente']) ?></td>
                     <td class="text-capitalize"><?= htmlspecialchars($p['metodo']) ?></td>
-                    <td class="fw-bold">$<?= number_format($p['total'], 2) ?></td>
+                    <td class="fw-bold">Bs. <?= number_format($p['total'], 2) ?></td>
                     <td>
                         <span class="badge bg-<?= $badges[$p['estado']] ?> <?= $p['estado'] === 'pendiente' ? 'text-dark' : '' ?>">
                             <?= ucfirst($p['estado']) ?>
@@ -83,16 +83,22 @@ $badges  = ['pendiente' => 'warning', 'verificado' => 'success', 'rechazado' => 
                     <td>
                         <?php if ($p['estado'] === 'pendiente'): ?>
                             <a href="lista.php?id=<?= $p['pago_id'] ?>&estado=verificado"
-                                class="btn btn-sm btn-success rounded-pill">
+                                class="btn btn-sm btn-success rounded-pill btn-sweet"
+                                data-msg="¿Verificar el pago del pedido <?= htmlspecialchars($p['numero_pedido']) ?>?"
+                                data-icon="success">
                                 <i class="bi bi-check2"></i> Verificar
                             </a>
                             <a href="lista.php?id=<?= $p['pago_id'] ?>&estado=rechazado"
-                                class="btn btn-sm btn-outline-danger rounded-pill">
-                                <i class="bi bi-x-lg"></i>
+                                class="btn btn-sm btn-outline-danger rounded-pill btn-sweet"
+                                data-msg="¿Rechazar el pago del pedido <?= htmlspecialchars($p['numero_pedido']) ?>?"
+                                data-icon="warning">
+                                <i class="bi bi-x-lg"></i> Rechazar
                             </a>
                         <?php elseif ($p['estado'] === 'verificado'): ?>
                             <a href="lista.php?id=<?= $p['pago_id'] ?>&estado=rechazado"
-                                class="btn btn-sm btn-outline-danger rounded-pill">
+                                class="btn btn-sm btn-outline-danger rounded-pill btn-sweet"
+                                data-msg="¿Rechazar este pago ya verificado del pedido <?= htmlspecialchars($p['numero_pedido']) ?>?"
+                                data-icon="warning">
                                 <i class="bi bi-x-lg"></i> Rechazar
                             </a>
                         <?php else: ?>
@@ -105,4 +111,25 @@ $badges  = ['pendiente' => 'warning', 'verificado' => 'success', 'rechazado' => 
     </table>
 </div>
 
+<?php
+$extraJs = "
+document.querySelectorAll('.btn-sweet').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const url = this.href;
+        const icon = this.dataset.icon || 'warning';
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: this.dataset.msg,
+            icon: icon,
+            showCancelButton: true,
+            confirmButtonColor: icon === 'success' ? '#198754' : '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, continuar',
+            cancelButtonText: 'Cancelar'
+        }).then(r => { if (r.isConfirmed) window.location.href = url; });
+    });
+});
+";
+?>
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>

@@ -78,7 +78,7 @@ for ($i = 6; $i >= 0; $i--) {
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <div class="text-muted small fw-medium text-uppercase">Ventas Hoy</div>
-                    <div class="fw-bold fs-4 mt-1">$<?= number_format($totalVentasHoy, 2) ?></div>
+                    <div class="fw-bold fs-4 mt-1">Bs. <?= number_format($totalVentasHoy, 2) ?></div>
                 </div>
                 <div class="stat-icon bg-primary bg-opacity-10 text-primary">
                     <i class="bi bi-graph-up"></i>
@@ -201,7 +201,7 @@ for ($i = 6; $i >= 0; $i--) {
                     <tr>
                         <td class="fw-bold">#<?= str_pad($p['pedido_id'], 5, '0', STR_PAD_LEFT) ?></td>
                         <td><?= htmlspecialchars($p['nombre'] . ' ' . $p['apellido']) ?></td>
-                        <td class="fw-bold text-primary">$<?= number_format($p['total'], 2) ?></td>
+                        <td class="fw-bold text-primary">Bs. <?= number_format($p['total'], 2) ?></td>
                         <td>
                             <span class="badge badge-estado-<?= $p['estado'] ?> rounded-pill px-3">
                                 <?= ucfirst($p['estado']) ?>
@@ -238,7 +238,7 @@ new Chart(ctx, {
     options: {
         responsive: true,
         plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true, ticks: { callback: v => "$" + v } } }
+        scales: { y: { beginAtZero: true, ticks: { callback: v => "Bs. " + v } } }
     }
 });
 </script>';
