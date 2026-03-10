@@ -70,7 +70,7 @@ $marcas     = $db->query("SELECT * FROM marcas WHERE activo=1 ORDER BY nombre")-
                 <input type="text" name="nombre" class="form-control" required value="<?= htmlspecialchars($prod['nombre']) ?>">
             </div>
             <div class="col-md-4">
-                <label class="form-label fw-medium">Precio Base ($) *</label>
+                <label class="form-label fw-medium">Precio Base (Bs.) *</label>
                 <input type="number" name="precio_base" class="form-control" step="0.01" min="0" required value="<?= $prod['precio_base'] ?>">
             </div>
             <div class="col-md-6">

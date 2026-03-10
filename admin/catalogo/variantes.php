@@ -18,18 +18,47 @@ if (!$producto) {
     exit;
 }
 
+$msg = '';
+if (isset($_GET['err']) && $_GET['err'] === 'sku') {
+    $msg = "<div class='alert alert-danger alert-dismissible fade show'>El SKU ya existe. Usa un SKU unico.<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>";
+}
+
 // Crear variante
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['crear'])) {
-    $db->prepare("INSERT INTO variantes (producto_id, sku, color, capacidad, precio_adicional) VALUES (?,?,?,?,?)")
-        ->execute([
-            $productoId,
-            trim($_POST['sku']),
-            trim($_POST['color'] ?? ''),
-            trim($_POST['capacidad'] ?? ''),
-            (float)($_POST['precio_adicional'] ?? 0),
-        ]);
-    header("Location: variantes.php?producto_id=$productoId");
-    exit;
+    $sku = trim($_POST['sku'] ?? '');
+    $skuExiste = $db->prepare("SELECT 1 FROM variantes WHERE sku = ? LIMIT 1");
+    $skuExiste->execute([$sku]);
+
+    if ($skuExiste->fetchColumn()) {
+        header("Location: variantes.php?producto_id=$productoId&err=sku");
+        exit;
+    }
+
+    try {
+        $db->beginTransaction();
+        $db->prepare("INSERT INTO variantes (producto_id, sku, color, capacidad, precio_adicional) VALUES (?,?,?,?,?)")
+            ->execute([
+                $productoId,
+                $sku,
+                trim($_POST['color'] ?? ''),
+                trim($_POST['capacidad'] ?? ''),
+                (float)($_POST['precio_adicional'] ?? 0),
+            ]);
+
+        $varianteId = (int)$db->lastInsertId();
+        $db->prepare("INSERT INTO inventario (variante_id, stock_actual, stock_minimo) VALUES (?, 0, 5)")
+            ->execute([$varianteId]);
+
+        $db->commit();
+        header("Location: variantes.php?producto_id=$productoId");
+        exit;
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
+        header("Location: variantes.php?producto_id=$productoId&err=sku");
+        exit;
+    }
 }
 
 // Eliminar variante
@@ -67,6 +96,8 @@ $variantes = $variantes->fetchAll();
         <i class="bi bi-plus-lg me-1"></i>Nueva Variante
     </button>
 </div>
+
+<?= $msg ?>
 
 <p class="text-muted mb-3">
     Precio base: <strong>Bs. <?= number_format($producto['precio_base'], 2) ?></strong>

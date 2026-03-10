@@ -29,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Los campos nombre, correo y contraseña son obligatorios.';
     } elseif (!filter_var($datos['email'], FILTER_VALIDATE_EMAIL)) {
         $error = 'El correo electrónico no es válido.';
-    } elseif (strlen($password) < 6) {
-        $error = 'La contraseña debe tener al menos 6 caracteres.';
+    } elseif (strlen($password) < 8) {
+        $error = 'La contraseña debe tener al menos 8 caracteres.';
     } elseif ($password !== $password2) {
         $error = 'Las contraseñas no coinciden.';
     } else {

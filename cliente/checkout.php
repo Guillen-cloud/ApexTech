@@ -82,6 +82,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $db->beginTransaction();
         try {
+            // Validar stock disponible antes de confirmar la compra
+            foreach ($itemsInfo as $vid => $item) {
+                $stmt = $db->prepare("SELECT stock_actual FROM inventario WHERE variante_id = ? FOR UPDATE");
+                $stmt->execute([$vid]);
+                $stockActual = $stmt->fetchColumn();
+
+                if ($stockActual === false || (int)$stockActual < (int)$item['cantidad']) {
+                    throw new Exception('Stock insuficiente para ' . $item['nombre'] . '.');
+                }
+            }
+
             // Crear pedido
             $numPedido = 'PED-' . strtoupper(substr(uniqid(), -6)) . '-' . date('ymd');
             $stmt = $db->prepare("
@@ -119,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         } catch (Exception $e) {
             $db->rollBack();
-            $error = 'Error al procesar el pedido. Intenta nuevamente.';
+            $error = $e->getMessage();
         }
     }
 }
