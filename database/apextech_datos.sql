@@ -57,7 +57,7 @@ INSERT INTO marcas (marca_id, nombre, activo) VALUES
 (10, 'Logitech', 1);
 
 -- ============================================================
--- 3. PRODUCTOS (20)
+-- 3. PRODUCTOS (50)
 -- ============================================================
 INSERT INTO productos (producto_id, categoria_id, marca_id, nombre, descripcion, precio_base, destacado, activo) VALUES
 -- Laptops
@@ -88,7 +88,46 @@ INSERT INTO productos (producto_id, categoria_id, marca_id, nombre, descripcion,
 -- Fuentes de Poder
 (19, 9, 8,  'Corsair CV650 650W 80 Plus',   'Fuente de poder 650W certificada 80 Plus Bronze, modular parcial, protección OVP/OCP',                   552.00, 0, 1),
 -- Periféricos
-(20, 10, 10,'Logitech MK540 Combo',         'Combo teclado inalámbrico + mouse inalámbrico, receptor USB unificador, pila incluida',                  345.00, 0, 1);
+(20, 10, 10,'Logitech MK540 Combo',         'Combo teclado inalámbrico + mouse inalámbrico, receptor USB unificador, pila incluida',                  345.00, 0, 1),
+-- Monitores
+(21, 2,  1, 'HP M24f 23.8"',                'Monitor IPS Full HD 23.8", diseño ultradelgado, 75Hz, AMD FreeSync y HDMI',                            1104.00, 0, 1),
+(22, 2,  3, 'Lenovo L24i-40 24"',           'Monitor Full HD 24", panel IPS, 100Hz, ideal para oficina y estudio',                                   1242.00, 0, 1),
+-- CPU
+(23, 3,  4, 'Intel Core i7-13700F',          'Procesador Intel 13ª gen, 16 núcleos/24 hilos, hasta 5.2GHz, socket LGA1700',                           2070.00, 1, 1),
+(24, 3,  5, 'AMD Ryzen 9 7900',              'Procesador AMD Zen 4, 12 núcleos/24 hilos, hasta 5.4GHz, socket AM5',                                    2898.00, 1, 1),
+-- GPU
+(25, 4,  6, 'NVIDIA GeForce RTX 4060 8GB',   'Tarjeta gráfica 8GB GDDR6, DLSS 3, Ray Tracing, ideal para gaming 1080p/1440p',                         2622.00, 1, 1),
+(26, 4,  2, 'ASUS Dual RTX 4060 OC',         'GPU ASUS Dual con overclock de fábrica, 8GB GDDR6, doble ventilador Axial-tech',                         2760.00, 0, 1),
+(27, 4,  9, 'MSI Ventus RTX 4070 12GB',      'Tarjeta gráfica MSI Ventus 3X, 12GB GDDR6X, alto rendimiento para gaming y creación',                    4140.00, 1, 1),
+-- RAM
+(28, 5,  8, 'Corsair Vengeance LPX 32GB',    'Kit 2x16GB DDR4 3200MHz CL16, rendimiento estable para gaming y productividad',                           828.00, 0, 1),
+(29, 5,  7, 'Samsung DDR5 16GB 5600',        'Módulo DDR5 16GB 5600MHz para plataformas de nueva generación',                                           621.00, 0, 1),
+(30, 5,  8, 'Corsair Dominator 32GB DDR5',   'Kit premium 2x16GB DDR5 6000MHz con disipación avanzada y perfil XMP',                                  1242.00, 1, 1),
+-- Almacenamiento
+(31, 6,  7, 'Samsung 980 Pro 1TB',           'SSD NVMe PCIe 4.0 1TB, lectura hasta 7000 MB/s, alto rendimiento',                                       1035.00, 1, 1),
+(32, 6,  7, 'Samsung T7 1TB Externo',        'SSD externo USB-C 1TB, compacto y veloz para respaldo y transporte de archivos',                         966.00, 0, 1),
+(33, 6,  8, 'Corsair MP600 1TB',             'SSD NVMe PCIe 4.0 de 1TB con gran desempeño en cargas y transferencia',                                   1104.00, 0, 1),
+-- Placas Madre
+(34, 7,  2, 'ASUS PRIME B550M-A II',         'Motherboard mATX para Ryzen AM4, PCIe 4.0, M.2 NVMe y puertos USB 3.2',                                  897.00, 0, 1),
+(35, 7,  9, 'MSI PRO B760M-P DDR4',          'Placa madre mATX LGA1700 compatible con Intel 12/13 gen y memoria DDR4',                                 1035.00, 0, 1),
+(36, 7,  2, 'ASUS TUF B760-PLUS WIFI',       'Motherboard ATX robusta con WiFi integrado, VRM reforzado y soporte DDR5',                               1587.00, 1, 1),
+(37, 7,  9, 'MSI MAG B550 Tomahawk',         'Placa madre ATX AM4 para gaming, excelente VRM y conectividad para expansión',                            1242.00, 0, 1),
+(38, 7,  2, 'ASUS ROG Strix B650-A',         'Placa madre AM5 DDR5 para alto rendimiento y setups entusiastas',                                         1863.00, 1, 1),
+-- Gabinetes
+(39, 8,  9, 'MSI MPG GUNGNIR 110R',          'Gabinete ATX con vidrio templado y ventilación optimizada para gaming',                                    966.00, 0, 1),
+(40, 8,  8, 'Corsair 4000D Airflow',         'Case mid-tower ATX con excelente flujo de aire y gestión de cables',                                      1104.00, 1, 1),
+(41, 8,  2, 'ASUS A21 Case',                 'Gabinete mATX con frontal mesh, flujo optimizado y diseño minimalista',                                    897.00, 0, 1),
+(42, 8,  9, 'MSI MAG Forge M100A',           'Case mATX con panel lateral templado y ventiladores RGB incluidos',                                        759.00, 0, 1),
+-- Fuentes de Poder
+(43, 9,  8, 'Corsair RM750e 750W',           'PSU 750W 80 Plus Gold, modular, silenciosa y eficiente para gaming',                                      1001.00, 1, 1),
+(44, 9,  8, 'Corsair CV550 550W',            'Fuente 550W 80 Plus Bronze para PCs de entrada y gama media',                                              483.00, 0, 1),
+(45, 9,  9, 'MSI MAG A650BN',                'PSU 650W 80 Plus Bronze, estable para tarjetas gráficas de gama media',                                   621.00, 0, 1),
+(46, 9,  2, 'ASUS TUF Gaming 750B',          'Fuente 750W 80 Plus Bronze con componentes durables para uso intensivo',                                   897.00, 0, 1),
+-- Periféricos
+(47, 10, 10,'Logitech G502 Hero',            'Mouse gamer de alta precisión con sensor HERO y 11 botones programables',                                  345.00, 1, 1),
+(48, 10, 10,'Logitech G Pro X Keyboard',     'Teclado mecánico gamer con switches intercambiables y formato competitivo',                                759.00, 1, 1),
+(49, 10, 1, 'HP HyperX Cloud Stinger 2',     'Audífonos gamer con micrófono flexible y audio envolvente para sesiones largas',                           414.00, 0, 1),
+(50, 10, 2, 'ASUS TUF M3 Gen II',            'Mouse gamer ergonómico con 8000 DPI, resistente y preciso',                                                276.00, 0, 1);
 
 -- ============================================================
 -- 4. VARIANTES
@@ -135,7 +174,38 @@ INSERT INTO variantes (variante_id, producto_id, sku, color, capacidad, precio_a
 -- Corsair CV650 (19)
 (21, 19, 'COR-CV650-BLK',     'Negro',    '650W',         0.00,    1),
 -- Logitech Combo (20)
-(22, 20, 'LOG-MK540-BLK',     'Negro',    'Combo',        0.00,    1);
+(22, 20, 'LOG-MK540-BLK',     'Negro',    'Combo',        0.00,    1),
+-- Nuevos productos (21-50)
+(23, 21, 'HP-M24F-BLK',       'Negro',    '23.8" FHD',    0.00,    1),
+(24, 22, 'LEN-L24I-BLK',      'Negro',    '24" FHD',      0.00,    1),
+(25, 23, 'INT-I7-13700F',     NULL,       'i7-13700F',    0.00,    1),
+(26, 24, 'AMD-R9-7900',       NULL,       'Ryzen 9 7900', 0.00,    1),
+(27, 25, 'NV-RTX4060-8G',     'Negro',    '8GB GDDR6',    0.00,    1),
+(28, 26, 'ASUS-RTX4060-OC',   'Negro',    '8GB GDDR6',    0.00,    1),
+(29, 27, 'MSI-RTX4070-12G',   'Negro',    '12GB GDDR6X',  0.00,    1),
+(30, 28, 'COR-LPX-32G-3200',  NULL,       '32GB DDR4',    0.00,    1),
+(31, 29, 'SAM-DDR5-16G-5600', NULL,       '16GB DDR5',    0.00,    1),
+(32, 30, 'COR-DOM-32G-6000',  NULL,       '32GB DDR5',    0.00,    1),
+(33, 31, 'SAM-980PRO-1TB',    NULL,       '1TB NVMe',     0.00,    1),
+(34, 32, 'SAM-T7-1TB',        NULL,       '1TB Externo',  0.00,    1),
+(35, 33, 'COR-MP600-1TB',     NULL,       '1TB NVMe',     0.00,    1),
+(36, 34, 'ASUS-B550M-A2',     NULL,       'AM4 DDR4',     0.00,    1),
+(37, 35, 'MSI-B760M-P',       NULL,       'LGA1700 DDR4', 0.00,    1),
+(38, 36, 'ASUS-B760-PLUS',    NULL,       'LGA1700 DDR5', 0.00,    1),
+(39, 37, 'MSI-B550-TOMA',     NULL,       'AM4 DDR4',     0.00,    1),
+(40, 38, 'ASUS-B650A-STRIX',  NULL,       'AM5 DDR5',     0.00,    1),
+(41, 39, 'MSI-GUNGNIR-110R',  'Negro',    'ATX',          0.00,    1),
+(42, 40, 'COR-4000D-BLK',     'Negro',    'ATX',          0.00,    1),
+(43, 41, 'ASUS-A21-BLK',      'Negro',    'mATX',         0.00,    1),
+(44, 42, 'MSI-M100A-BLK',     'Negro',    'mATX',         0.00,    1),
+(45, 43, 'COR-RM750E-BLK',    'Negro',    '750W',         0.00,    1),
+(46, 44, 'COR-CV550-BLK',     'Negro',    '550W',         0.00,    1),
+(47, 45, 'MSI-A650BN-BLK',    'Negro',    '650W',         0.00,    1),
+(48, 46, 'ASUS-TUF750B',      'Negro',    '750W',         0.00,    1),
+(49, 47, 'LOG-G502-HERO',     'Negro',    'Mouse',        0.00,    1),
+(50, 48, 'LOG-GPROX-KB',      'Negro',    'Teclado',      0.00,    1),
+(51, 49, 'HP-HX-STINGER2',    'Negro',    'Headset',      0.00,    1),
+(52, 50, 'ASUS-TUF-M3G2',     'Negro',    'Mouse',        0.00,    1);
 
 -- ============================================================
 -- 5. INVENTARIO
@@ -162,7 +232,37 @@ INSERT INTO inventario (inventario_id, variante_id, stock_actual, stock_minimo) 
 (19, 19, 12, 5),  -- Samsung SATA 2TB
 (20, 20, 16, 5),  -- MSI Gabinete
 (21, 21, 19, 5),  -- Corsair PSU
-(22, 22, 35, 10); -- Logitech Combo
+(22, 22, 35, 10), -- Logitech Combo
+(23, 23, 14, 5),
+(24, 24, 11, 5),
+(25, 25, 18, 10),
+(26, 26, 9,  5),
+(27, 27, 12, 5),
+(28, 28, 8,  5),
+(29, 29, 6,  5),
+(30, 30, 16, 8),
+(31, 31, 13, 8),
+(32, 32, 7,  5),
+(33, 33, 20, 8),
+(34, 34, 9,  5),
+(35, 35, 10, 5),
+(36, 36, 8,  5),
+(37, 37, 7,  5),
+(38, 38, 6,  5),
+(39, 39, 11, 5),
+(40, 40, 9,  5),
+(41, 41, 12, 5),
+(42, 42, 10, 5),
+(43, 43, 15, 5),
+(44, 44, 13, 5),
+(45, 45, 12, 5),
+(46, 46, 10, 5),
+(47, 47, 18, 8),
+(48, 48, 9,  5),
+(49, 49, 14, 5),
+(50, 50, 20, 8),
+(51, 51, 16, 8),
+(52, 52, 17, 8);
 
 -- ============================================================
 -- 6. CUPONES
@@ -439,9 +539,9 @@ ALTER TABLE clientes      AUTO_INCREMENT = 26;
 ALTER TABLE direcciones   AUTO_INCREMENT = 26;
 ALTER TABLE categorias    AUTO_INCREMENT = 11;
 ALTER TABLE marcas        AUTO_INCREMENT = 11;
-ALTER TABLE productos     AUTO_INCREMENT = 21;
-ALTER TABLE variantes     AUTO_INCREMENT = 23;
-ALTER TABLE inventario    AUTO_INCREMENT = 23;
+ALTER TABLE productos     AUTO_INCREMENT = 51;
+ALTER TABLE variantes     AUTO_INCREMENT = 53;
+ALTER TABLE inventario    AUTO_INCREMENT = 53;
 ALTER TABLE cupones       AUTO_INCREMENT = 6;
 ALTER TABLE pedidos       AUTO_INCREMENT = 81;
 

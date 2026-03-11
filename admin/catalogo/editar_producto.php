@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../config/db.php';
+requiereAdmin();
+
 $pageTitle    = 'Editar Producto — Admin APEX TECH';
 $paginaActiva = 'productos';
-require_once __DIR__ . '/../includes/admin_header.php';
 $db = getDB();
 
 $id = (int)($_GET['id'] ?? 0);
@@ -55,6 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $categorias = $db->query("SELECT * FROM categorias WHERE activo=1 ORDER BY nombre")->fetchAll();
 $marcas     = $db->query("SELECT * FROM marcas WHERE activo=1 ORDER BY nombre")->fetchAll();
+
+require_once __DIR__ . '/../includes/admin_header.php';
 ?>
 
 <div class="d-flex align-items-center gap-3 mb-4">

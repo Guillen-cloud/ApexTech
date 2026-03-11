@@ -93,8 +93,19 @@ $marcas     = $db->query("SELECT * FROM marcas WHERE activo=1 ORDER BY nombre")-
                     <tr>
                         <td>
                             <?php if (!empty($p['imagen_url'])): ?>
-                                <img src="<?= htmlspecialchars($p['imagen_url']) ?>"
-                                    style="width:45px;height:45px;object-fit:contain;">
+                                <?php
+                                $img = trim((string)$p['imagen_url']);
+                                $imgSrc = (preg_match('#^https?://#i', $img) || str_starts_with($img, '/'))
+                                    ? $img
+                                    : '/ApexTech/' . ltrim($img, '/');
+                                ?>
+                                <img src="<?= htmlspecialchars($imgSrc) ?>"
+                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                    style="width:45px;height:45px;object-fit:contain;" alt="<?= htmlspecialchars($p['nombre']) ?>">
+                                <div class="bg-light rounded align-items-center justify-content-center"
+                                    style="width:45px;height:45px;display:none;">
+                                    <i class="bi bi-image text-muted"></i>
+                                </div>
                             <?php else: ?>
                                 <div class="bg-light rounded d-flex align-items-center justify-content-center"
                                     style="width:45px;height:45px;">

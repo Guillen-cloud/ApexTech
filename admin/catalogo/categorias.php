@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../config/db.php';
+requiereAdmin();
+
 $pageTitle    = 'Categorías — Admin APEX TECH';
 $paginaActiva = 'categorias';
-require_once __DIR__ . '/../includes/admin_header.php';
 $db = getDB();
 
 // Guardar
@@ -23,6 +26,8 @@ if (isset($_GET['eliminar'])) {
 }
 
 $categorias = $db->query("SELECT * FROM categorias WHERE activo=1 ORDER BY nombre")->fetchAll();
+
+require_once __DIR__ . '/../includes/admin_header.php';
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">

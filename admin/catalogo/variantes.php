@@ -123,7 +123,9 @@ $variantes = $variantes->fetchAll();
                     <td><code><?= htmlspecialchars($v['sku']) ?></code></td>
                     <td><?= htmlspecialchars($v['color'] ?: '—') ?></td>
                     <td><?= htmlspecialchars($v['capacidad'] ?: '—') ?></td>
-                    <td class="text-success">+Bs. <?= number_format($v['precio_adicional'], 2) ?></td>
+                    <td class="<?= $v['precio_adicional'] >= 0 ? 'text-success' : 'text-danger' ?>">
+                        <?= $v['precio_adicional'] >= 0 ? '+' : '-' ?>Bs. <?= number_format(abs($v['precio_adicional']), 2) ?>
+                    </td>
                     <td class="fw-bold">Bs. <?= number_format($producto['precio_base'] + $v['precio_adicional'], 2) ?></td>
                     <td>
                         <form method="POST" class="d-flex gap-1" style="width:120px">
@@ -176,9 +178,9 @@ $variantes = $variantes->fetchAll();
                         <input type="text" name="capacidad" class="form-control" placeholder="128GB, 256GB...">
                     </div>
                     <div class="col-12">
-                        <label class="form-label fw-medium">Precio adicional ($)</label>
-                        <input type="number" name="precio_adicional" class="form-control" step="0.01" min="0" value="0">
-                        <div class="form-text">Se suma al precio base del producto.</div>
+                        <label class="form-label fw-medium">Ajuste de precio (Bs.)</label>
+                        <input type="number" name="precio_adicional" class="form-control" step="0.01" value="0">
+                        <div class="form-text">Usa valores positivos para subir precio y negativos para bajar precio de la variante.</div>
                     </div>
                 </div>
                 <div class="modal-footer">

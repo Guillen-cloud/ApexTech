@@ -52,7 +52,12 @@ include __DIR__ . '/../includes/header.php';
             <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
                 <div style="width:60px;height:60px;" class="bg-light rounded d-flex align-items-center justify-content-center flex-shrink-0">
                     <?php if (!empty($d['imagen_url'])): ?>
-                        <img src="<?= htmlspecialchars($d['imagen_url']) ?>" style="max-width:55px;max-height:55px;object-fit:contain;">
+                        <img src="<?= htmlspecialchars('/ApexTech/' . ltrim($d['imagen_url'], '/')) ?>"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                            style="max-width:55px;max-height:55px;object-fit:contain;" alt="<?= htmlspecialchars($d['nombre']) ?>">
+                        <div style="width:55px;height:55px;display:none;" class="bg-light rounded align-items-center justify-content-center">
+                            <i class="bi bi-box-seam text-muted"></i>
+                        </div>
                     <?php else: ?>
                         <i class="bi bi-box-seam text-muted fs-4"></i>
                     <?php endif; ?>

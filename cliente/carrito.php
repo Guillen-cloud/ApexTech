@@ -115,8 +115,12 @@ include __DIR__ . '/../includes/header.php';
                         <!-- Imagen -->
                         <div class="flex-shrink-0">
                             <?php if (!empty($item['imagen_url'])): ?>
-                                <img src="<?= htmlspecialchars($item['imagen_url']) ?>"
-                                    style="width:70px;height:70px;object-fit:contain;" alt="">
+                                <img src="<?= htmlspecialchars('/ApexTech/' . ltrim($item['imagen_url'], '/')) ?>"
+                                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                                    style="width:70px;height:70px;object-fit:contain;" alt="<?= htmlspecialchars($item['nombre']) ?>">
+                                <div style="width:70px;height:70px;display:none;" class="bg-light rounded align-items-center justify-content-center">
+                                    <i class="bi bi-box-seam fs-3 text-muted"></i>
+                                </div>
                             <?php else: ?>
                                 <div style="width:70px;height:70px;" class="bg-light rounded d-flex align-items-center justify-content-center">
                                     <i class="bi bi-box-seam fs-3 text-muted"></i>

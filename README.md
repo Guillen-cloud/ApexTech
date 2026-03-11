@@ -199,6 +199,9 @@ git clone https://github.com/Guillen-cloud/ApexTech.git
 - Abrir `http://localhost/phpmyadmin`
 - Crear base de datos: `apextech`
 - Importar: `database/apextech.sql`
+- (Opcional para demo/reportes) Importar después: `database/apextech_datos.sql`
+  - Este script carga datos de prueba del rubro cómputo (50 productos: 5 por categoría),
+    clientes, pedidos, pagos, envíos y facturas.
 
 **3. Verificar conexión** en `config/db.php`:
 
@@ -222,10 +225,11 @@ private $pass   = '';          // Cambiar si tiene contraseña
 
 ## Credenciales de Prueba
 
-| Perfil        | Email                   | Contraseña |
-| ------------- | ----------------------- | ---------- |
-| Administrador | `admin@apextech.com`    | `admin123` |
-| Cliente       | Registrarse en el sitio | —          |
+| Perfil        | Email                   | Contraseña          |
+| ------------- | ----------------------- | ------------------- |
+| Administrador | `admin@apextech.com`    | `admin123`          |
+| Cliente demo  | `riki123gb@gmail.com`   | `cliente123`        |
+| Cliente       | Registrarse en el sitio | Mínimo 8 caracteres |
 
 ---
 

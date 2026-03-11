@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../config/db.php';
+requiereAdmin();
+
 $pageTitle    = 'Marcas — Admin APEX TECH';
 $paginaActiva = 'marcas';
-require_once __DIR__ . '/../includes/admin_header.php';
 $db = getDB();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -19,6 +22,8 @@ if (isset($_GET['eliminar'])) {
 $marcas = $db->query("SELECT m.*, COUNT(p.producto_id) AS num_productos
     FROM marcas m LEFT JOIN productos p ON p.marca_id=m.marca_id AND p.activo=1
     WHERE m.activo=1 GROUP BY m.marca_id ORDER BY m.nombre")->fetchAll();
+
+require_once __DIR__ . '/../includes/admin_header.php';
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
